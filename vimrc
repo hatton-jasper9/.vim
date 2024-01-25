@@ -1,0 +1,72 @@
+set tags=./tags;
+set tabstop=2
+set shiftwidth=2
+set expandtab
+
+set ignorecase
+set smartcase
+set incsearch
+
+set number
+set relativenumber
+
+set ruler
+
+syntax enable
+
+"colo molokai
+
+let $BASH_ENV="~/.vim/vim_bash"
+
+set scrolloff=4
+
+let data_dir = has('nvim') ? stdpath('data') . '/site' : '~/.vim'
+if empty(glob(data_dir . '/autoload/plug.vim'))
+  silent execute '!curl -fLo '.data_dir.'/autoload/plug.vim --create-dirs  https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim'
+  autocmd VimEnter * PlugInstall --sync | source $MYVIMRC
+endif
+
+call plug#begin('~/.vim/plugged')
+
+Plug 'arzg/vim-colors-xcode'
+
+Plug 'lervag/vimtex'
+let g:tex_flavor='latex'
+let g:vimtex_view_method='zathura'
+let g:vimtex_quickfix_mode=0
+set conceallevel=0
+let g:tex_conceal='abdmg'
+
+Plug 'sirver/ultisnips'
+let g:UltiSnipsExpandTrigger = '<tab>'
+let g:UltiSnipsJumpForwardTrigger = '<tab>'
+let g:UltiSnipsJumpBackwardTrigger = '<s-tab>'
+
+call plug#end()
+
+colorscheme xcodedark
+
+" setlocal spell
+" set spelllang=en_gb
+" inoremap <C-l> <c-g>u<Esc>[s1z=`]a<c-g>u
+
+" VimTeX highlight groups
+hi texCmd guifg=#ad3da4 guibg=NONE gui=NONE ctermfg=127 ctermbg=NONE cterm=NONE
+hi! link texMathEnvArgName texEnvArgName
+hi! link texMathZone LocalIdent
+hi! link texMathZoneEnv texMathZone
+hi! link texMathZoneEnvStarred texMathZone
+hi! link texMathZoneX texMathZone
+hi! link texMathZoneXX texMathZone
+hi! link texMathZoneEnsured texMathZone
+
+" Small tweaks
+hi! link QuickFixLine Normal
+hi! link qfLineNr Normal
+hi! link EndOfBuffer LineNr
+hi! link Conceal LocalIdent
+
+inoremap <C-f> <Esc>: silent exec '.!inkscape-figures create "'.getline('.').'" "'.b:vimtex.root.'/figures/"'<CR><CR>:w<CR>
+nnoremap <C-f> : silent exec '!inkscape-figures edit "'.b:vimtex.root.'/figures/" > /dev/null 2>&1 &'<CR><CR>:redraw!<CR>
+
+nnoremap <C-d> <Esc>:term python3 -m pdb % <CR>

@@ -1,0 +1,3 @@
+[submodule "UltiSnips"]
+	path = UltiSnips
+	url = git@github.com:hatton-jasper9/latex-snippets.git

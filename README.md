@@ -1,6 +1,6 @@
 # Usage
 
-Clone into `~/.vim` and inside vim execute `:plugInstall`.
+Clone into `~/.vim` and inside vim execute `:P  PlugInstall`.
 
 # Links
 

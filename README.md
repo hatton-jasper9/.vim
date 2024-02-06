@@ -1,3 +1,9 @@
+# Usage
+
+Clone into `~/.vim` and inside vim execute `:P  PlugInstall`.
+
+# Links
+
 vim-plug: <https://github.com/junegunn/vim-plug>
 
 inkscape-figures: <https://github.com/gillescastel/inkscape-figures>

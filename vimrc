@@ -44,8 +44,6 @@ let g:UltiSnipsJumpBackwardTrigger = '<s-tab>'
 
 call plug#end()
 
-colorscheme xcodedark
-
 " setlocal spell
 " set spelllang=en_gb
 " inoremap <C-l> <c-g>u<Esc>[s1z=`]a<c-g>u
@@ -70,3 +68,16 @@ inoremap <C-f> <Esc>: silent exec '.!inkscape-figures create "'.getline('.').'" 
 nnoremap <C-f> : silent exec '!inkscape-figures edit "'.b:vimtex.root.'/figures/" > /dev/null 2>&1 &'<CR><CR>:redraw!<CR>
 
 nnoremap <C-d> <Esc>:term python3 -m pdb % <CR>
+nnoremap <C-p> <Esc>:!python3 % <CR>
+
+
+" https://stackoverflow.com/questions/18036447/how-do-i-activate-a-colorscheme-when-i-load-a-specific-file-in-vim
+function! FTColors()
+    if &filetype == "tex" || &filetype == "markdown"
+        colorscheme xcodelight
+    else
+        colorschem xcodedark
+    endif
+endfunction
+
+autocmd BufNew,BufEnter * call FTColors()

@@ -83,3 +83,6 @@ function! FTColors()
 endfunction
 
 autocmd BufNew,BufEnter * call FTColors()
+
+" Backspace in insert mode deletes previous word
+inoremap <BS> <C-W>

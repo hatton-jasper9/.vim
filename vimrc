@@ -26,6 +26,19 @@ if empty(glob(data_dir . '/autoload/plug.vim'))
   autocmd VimEnter * PlugInstall --sync | source $MYVIMRC
 endif
 
+" Disable all LSP interference
+let g:lsp_diagnostics_enabled = 0
+let g:lsp_diagnostics_echo_cursor = 0
+let g:lsp_diagnostics_signs_enabled = 0
+let g:lsp_diagnostics_highlights_enabled = 0
+let g:lsp_diagnostics_virtual_text_enabled = 0
+let g:lsp_completion_enabled = 0
+let g:lsp_signature_help_enabled = 0
+set completeopt-=preview
+
+let g:lsp_log_verbose = 1
+let g:lsp_log_file = expand('~/vim-lsp.log')
+
 call plug#begin('~/.vim/plugged')
 
 Plug 'arzg/vim-colors-xcode'
@@ -43,6 +56,8 @@ if v:version >= 800
   let g:UltiSnipsJumpForwardTrigger = '<tab>'
   let g:UltiSnipsJumpBackwardTrigger = '<s-tab>'
 endif
+
+Plug 'prabirshrestha/vim-lsp'
 
 call plug#end()
 
@@ -84,5 +99,31 @@ endfunction
 
 autocmd BufNew,BufEnter * call FTColors()
 
+" Register clangd
+if executable('clangd')
+    au User lsp_setup call lsp#register_server({
+        \ 'name': 'clangd',
+        \ 'cmd': {server_info->['clangd',
+        \   '--background-index',
+        \   '--header-insertion=never']},
+        \ 'whitelist': ['c', 'cpp'],
+        \ })
+endif
+
+" Set up keybindings when LSP is active
+function! s:on_lsp_buffer_enabled() abort
+    nmap <buffer> gd <plug>(lsp-definition)
+    nmap <buffer> gD <plug>(lsp-declaration)
+    nmap <buffer> gr <plug>(lsp-references)
+    nmap <buffer> K <plug>(lsp-hover)
+endfunction
+
+augroup lsp_install
+    au!
+    autocmd User lsp_buffer_enabled call s:on_lsp_buffer_enabled()
+augroup END
+
 " Backspace in insert mode deletes previous word
 inoremap <BS> <C-W>
+
+set signcolumn=no

@@ -1,6 +1,14 @@
 # Usage
 
-Clone into `~/.vim` and inside vim execute `:P  PlugInstall`.
+Clone into `~/.vim` and inside vim execute `:PlugInstall`.
+
+# Hints
+
+To see the colorschemes correctly with tmux, you may need to put
+```
+set-option -g default-terminal "screen-256color"
+```
+in your `~/.tmux.conf`.
 
 # Links
 

@@ -1,7 +1,7 @@
 set tags=./tags;
 set tabstop=2
 set shiftwidth=2
-set expandtab
+set noexpandtab
 
 set ignorecase
 set smartcase
@@ -86,3 +86,12 @@ autocmd BufNew,BufEnter * call FTColors()
 
 " Backspace in insert mode deletes previous word
 inoremap <BS> <C-W>
+
+" To search
+" 	:grep -w <C-r><C-w> -- src/
+" To navigate
+" :cn       " next match
+" :cp       " previous match
+" :copen    " show all matches
+set grepprg=git\ grep\ -n\ --no-color
+set grepformat=%f:%l:%m

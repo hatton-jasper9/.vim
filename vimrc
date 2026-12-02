@@ -1,6 +1,7 @@
 set tags=./tags;
 set tabstop=2
 set shiftwidth=2
+set noexpandtab
 
 set ignorecase
 set smartcase
@@ -136,7 +137,16 @@ augroup lsp_install
     autocmd User lsp_buffer_enabled call s:on_lsp_buffer_enabled()
 augroup END
 
+set signcolumn=no
+
 " Backspace in insert mode deletes previous word
 inoremap <BS> <C-W>
 
-set signcolumn=no
+" To search
+" 	:grep -w <C-r><C-w> -- src/
+" To navigate
+" :cn       " next match
+" :cp       " previous match
+" :copen    " show all matches
+set grepprg=git\ grep\ -n\ --no-color
+set grepformat=%f:%l:%m

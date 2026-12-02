@@ -1,7 +1,6 @@
 set tags=./tags;
 set tabstop=2
 set shiftwidth=2
-set expandtab
 
 set ignorecase
 set smartcase
@@ -20,6 +19,8 @@ let $BASH_ENV="~/.vim/vim_bash"
 
 set scrolloff=4
 
+packadd! editorconfig
+
 let data_dir = has('nvim') ? stdpath('data') . '/site' : '~/.vim'
 if empty(glob(data_dir . '/autoload/plug.vim'))
   silent execute '!curl -fLo '.data_dir.'/autoload/plug.vim --create-dirs  https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim'
@@ -27,9 +28,9 @@ if empty(glob(data_dir . '/autoload/plug.vim'))
 endif
 
 " Disable all LSP interference
-let g:lsp_diagnostics_enabled = 0
-let g:lsp_diagnostics_echo_cursor = 0
-let g:lsp_diagnostics_signs_enabled = 0
+let g:lsp_diagnostics_enabled = 1
+let g:lsp_diagnostics_echo_cursor = 1
+let g:lsp_diagnostics_signs_enabled = 1
 let g:lsp_diagnostics_highlights_enabled = 0
 let g:lsp_diagnostics_virtual_text_enabled = 0
 let g:lsp_completion_enabled = 0
@@ -58,6 +59,8 @@ if v:version >= 800
 endif
 
 Plug 'prabirshrestha/vim-lsp'
+
+Plug 'tpope/vim-fugitive'
 
 call plug#end()
 
@@ -105,9 +108,18 @@ if executable('clangd')
         \ 'name': 'clangd',
         \ 'cmd': {server_info->['clangd',
         \   '--background-index',
-        \   '--header-insertion=never']},
+        \   '--header-insertion=never',
+        \   '--query-driver=/opt/rh/gcc-toolset-12/root/usr/bin/c++']},
         \ 'whitelist': ['c', 'cpp'],
         \ })
+endif
+
+if executable('pylsp')
+  au User lsp_setup call lsp#register_server({
+    \ 'name': 'pylsp',
+    \ 'cmd': {server_info -> ['pylsp']},
+    \ 'allowlist': ['python'],
+    \ })
 endif
 
 " Set up keybindings when LSP is active
@@ -116,6 +128,7 @@ function! s:on_lsp_buffer_enabled() abort
     nmap <buffer> gD <plug>(lsp-declaration)
     nmap <buffer> gr <plug>(lsp-references)
     nmap <buffer> K <plug>(lsp-hover)
+    nmap <leader>le :LspNextError<CR>
 endfunction
 
 augroup lsp_install

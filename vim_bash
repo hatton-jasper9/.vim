@@ -1,3 +1,5 @@
 #!/bin/bash
 shopt -s expand_aliases
-source ~/.bash_profile
+#source ~/.bash_profile
+
+PATH=$PATH:/home/jasper/.local/bin
